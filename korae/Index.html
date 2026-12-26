@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<base target="_top">
+<meta charset="utf-8">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;1,400&family=DM+Sans:opsz,wght@9..40,400&display=swap" rel="stylesheet">
+<style>
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  body { font-family: 'DM Sans', sans-serif; color: #222521; background: #fff; text-align: center; }
+  h1, h2, figcaption, .tagline { font-family: 'Cormorant Garamond', serif; font-weight: 500; }
+  section { padding: 72px 24px; }
+  h1 { font-size: clamp(48px, 9vw, 76px); line-height: 1.05; letter-spacing: .06em; text-transform: uppercase; max-width: 9em; margin: 32px auto 24px; }
+  .tagline { font-style: italic; font-weight: 400; font-size: clamp(19px, 3vw, 23px); color: #4a5247; margin-bottom: 26px; }
+  p.body { max-width: 580px; margin: 0 auto; font-size: 16px; line-height: 1.8; color: #555a55; }
+  h2 { font-size: clamp(30px, 4vw, 40px); margin-bottom: 28px; }
+  .watch { background: #eef3f4; border-top: 1px solid #dedbd2; }
+  .video { width: 100%; max-width: 390px; aspect-ratio: 9 / 16; margin: 20px auto 0; border-radius: 6px; overflow: hidden; box-shadow: 0 16px 40px rgba(0,0,0,.08); background: #7fa3ad; display: grid; place-items: center; }
+  iframe { width: 100%; height: 100%; border: 0; }
+  .divider { display: flex; align-items: center; justify-content: center; gap: 16px; color: #9aa096; }
+  .divider::before, .divider::after { content: ''; width: min(126px, 28vw); height: 1px; background: #c4c6c0; }
+  .gallery { display: grid; grid-template-columns: 1fr 1fr; gap: 32px; max-width: 816px; margin: 50px auto 70px; }
+  .photo { aspect-ratio: 4 / 3; background: #eeebe3; border-radius: 4px; overflow: hidden; display: grid; place-items: center; }
+  img { width: 100%; height: 100%; object-fit: cover; }
+  figcaption { font-style: italic; font-weight: 400; color: #666b64; margin-top: 14px; font-size: 15px; }
+  .know h2 { margin-top: 46px; }
+  @media (max-width: 640px) { .gallery { grid-template-columns: 1fr; } }
+</style>
+</head>
+<body>
+<section>
+  <div class="divider">◇◇◇</div>
+  <h1>Korae Boat</h1>
+  <div class="tagline">Discover the Beauty of Southern Thai Craftsmanship</div>
+  <p class="body">Korae boats are traditional wooden fishing boats from the southern provinces of Thailand, especially Pattani and Narathiwat, famous for their vivid hand-painted patterns.</p>
+</section>
+
+<section class="watch">
+  <h2>Watch &amp; Discover</h2>
+  <div class="video">
+    <? if (config.VIDEO_ID) { ?>
+      <iframe src="https://drive.google.com/file/d/<?= config.VIDEO_ID ?>/preview" allow="autoplay; fullscreen" allowfullscreen title="The Story of the Korae Boat"></iframe>
+    <? } else { ?>
+      <span>ใส่ VIDEO_ID ใน Code.gs</span>
+    <? } ?>
+  </div>
+</section>
+
+<section class="know">
+  <div class="divider">◇◇◇</div>
+  <h2>Did You Know?</h2>
+  <p class="body">The painted designs on a Korae boat blend Malay, Javanese and Thai art, so each boat is both a working vessel and a floating work of art.</p>
+  <div class="gallery">
+    <? [[config.PHOTO1_ID, 'Hand-painted patterns on a Korae boat hull'],
+        [config.PHOTO2_ID, 'Korae boats resting on a southern Thai shore']].forEach(function (p) { ?>
+      <figure>
+        <div class="photo">
+          <? if (p[0]) { ?>
+            <img src="https://drive.google.com/thumbnail?id=<?= p[0] ?>&sz=w1200" alt="<?= p[1] ?>">
+          <? } else { ?>
+            <span>ใส่ ID รูปใน Code.gs</span>
+          <? } ?>
+        </div>
+        <figcaption><?= p[1] ?></figcaption>
+      </figure>
+    <? }); ?>
+  </div>
+  <div class="divider">◇◇◇</div>
+</section>
+<footer style="padding:24px;text-align:center;font-size:12px;color:#6b6f6a;">Created by Teeranit Nai</footer>
+</body>
+</html>
